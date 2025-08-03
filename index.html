@@ -1,0 +1,93 @@
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kayèsso - Le taxi qui vous trouve</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app-container">
+        <div id="map"></div>
+        
+        <header id="app-header">
+            <h1>Kayèsso</h1>
+            <div id="user-info">
+                <img id="user-avatar" src="" alt="User Avatar">
+                <span id="user-name"></span>
+            </div>
+        </header>
+
+        <div id="main-panel" class="panel">
+            <div class="panel-handle"></div>
+
+            <div id="role-switcher">
+                <p>Vous êtes :</p>
+                <button id="passenger-btn" class="role-btn active">Passager</button>
+                <button id="driver-btn" class="role-btn">Chauffeur</button>
+            </div>
+
+            <!-- Passenger View -->
+            <div id="passenger-view">
+                <h2>Où allez-vous ?</h2>
+                <div class="input-group">
+                    <input type="text" id="destination-input" placeholder="Entrez une destination...">
+                    <button id="search-btn">Chercher</button>
+                </div>
+                <div id="booking-details" class="hidden">
+                    <p><strong>Destination :</strong> <span id="dest-text"></span></p>
+                    <p><strong>Distance :</strong> <span id="dist-text"></span></p>
+                    <p><strong>Tarif estimé :</strong> <span id="fare-text"></span></p>
+                    <button id="book-btn" class="cta-btn">Appeler un taxi</button>
+                </div>
+            </div>
+
+             <!-- Driver View -->
+            <div id="driver-view" class="hidden">
+                <h2>Tableau de bord Chauffeur</h2>
+                <div class="status-toggle">
+                    <span>Hors ligne</span>
+                    <label class="switch">
+                        <input type="checkbox" id="driver-status-toggle">
+                        <span class="slider round"></span>
+                    </label>
+                    <span>En ligne</span>
+                </div>
+                 <p id="driver-status-text">Vous êtes actuellement hors ligne.</p>
+                 <div id="ride-request-container" class="hidden">
+                    <!-- Ride requests will be injected here -->
+                 </div>
+            </div>
+            
+            <!-- Ride Status View -->
+            <div id="ride-status-view" class="hidden">
+                <h2 id="ride-status-header">Recherche d'un chauffeur...</h2>
+                <div id="ride-info">
+                     <p id="ride-status-message">Veuillez patienter.</p>
+                     <div id="assigned-driver-info" class="hidden">
+                        <img id="driver-avatar" src="" alt="Driver Avatar">
+                        <div>
+                            <p><strong>Chauffeur :</strong> <span id="driver-name"></span></p>
+                            <p><strong>Véhicule :</strong> <span id="driver-vehicle-info"></span></p>
+                            <p><strong>Note :</strong> ⭐⭐⭐⭐⭐ (4.9)</p>
+                        </div>
+                     </div>
+                </div>
+                <div id="contact-driver-buttons" class="hidden">
+                    <button id="call-driver-btn" class="contact-btn">Appeler</button>
+                    <button id="whatsapp-driver-btn" class="contact-btn">WhatsApp</button>
+                </div>
+                <button id="cancel-ride-btn" class="danger-btn">Annuler la course</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="https://cdn.jsdelivr.net/npm/@turf/turf@6/turf.min.js"></script>
+    <script src="client.js"></script>
+</body>
+</html>
